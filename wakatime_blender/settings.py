@@ -71,3 +71,11 @@ def api_key() -> str:
 
 def set_api_key(new_key: str) -> None:
     set("api_key", new_key)
+
+
+def api_url() -> str:
+    return get("api_url", "")
+
+
+def set_api_url(new_url: str) -> None:
+    set("api_url", new_url)

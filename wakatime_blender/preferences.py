@@ -2,7 +2,7 @@ from typing import Optional
 
 import bpy
 from bpy.props import BoolProperty, FloatProperty, StringProperty
-from bpy_types import PropertyGroup
+from bpy.types import PropertyGroup
 from . import settings
 from .log import ERROR, log
 from .utils import u
@@ -110,6 +110,12 @@ class PreferencesDialog(bpy.types.Operator):
         description="Wakatime API key from your account",
     )
 
+    api_url: StringProperty(
+        name="API URL",
+        default="",
+        description="Custom Wakatime API URL (leave empty to use the default https://api.wakatime.com/api/v1)",
+    )
+
     always_overwrite_name_default: BoolProperty(
         name="Overwrite project-discovery by default",
         default=False,
@@ -132,6 +138,7 @@ class PreferencesDialog(bpy.types.Operator):
 
     def execute(self, _context):
         settings.set_api_key(u(self.api_key))
+        settings.set_api_url(u(self.api_url))
         settings.set(
             "always_overwrite_project_name", f"{self.always_overwrite_name_default}"
         )
@@ -141,6 +148,7 @@ class PreferencesDialog(bpy.types.Operator):
 
     def invoke(self, context, _event):
         self.api_key = settings.api_key()
+        self.api_url = settings.api_url()
         self.always_overwrite_name_default = settings.get_bool(
             "always_overwrite_project_name"
         )
@@ -153,6 +161,7 @@ class PreferencesDialog(bpy.types.Operator):
         layout = self.layout
         col = layout.column()
         col.prop(self, "api_key")
+        col.prop(self, "api_url")
         col.prop(self, "always_overwrite_name_default")
         col.prop(props, "always_overwrite_name")
         col.prop(props, "truncate_trail")

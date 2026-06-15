@@ -119,6 +119,9 @@ class HeartbeatQueue(threading.Thread):
             "--plugin",
             ua,
         ]
+        api_url = settings.api_url().strip()
+        if api_url:
+            cmd.extend(["--api-url", api_url])
         props = WakatimeProjectProperties.instance()
         if props and props.always_overwrite_name:
             cmd.extend(["--project", heartbeat.project])
