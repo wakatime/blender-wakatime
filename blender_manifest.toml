@@ -1,0 +1,60 @@
+schema_version = "1.0.0"
+
+# Example of manifest file for a Blender extension
+# Change this according to your add-on information
+id = "wakatime_blender"
+version = "2.0.1"
+name = "WakaTime"
+tagline = "Submits your working stats to the Wakatime time tracking service."
+maintainer = "Allis Tauri <allista@gmail.com>"
+# Possible types:
+# "add-on" (default)
+# "theme"
+# "keymap"
+type = "add-on"
+
+# # Optional: link to documentation, support, source files, etc
+# website = "https://github.com/wakatime/blender-wakatime"
+# support_url = "https://github.com/wakatime/blender-wakatime/issues"
+
+# # Optional: tag list
+# tags = ["Development", "Productivity"]
+
+blender_version_min = "3.3.0"
+# # Optional: Blender version that the extension does not support, earlier versions are supported.
+# # This can be omitted.
+# blender_version_max = "5.1.0"
+
+# License conforming to https://spdx.org/licenses/ (use "SPDX: prefix")
+# https://wiki.blender.org/wiki/Extensions/Licenses
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+# # Optional: required by some licenses.
+# copyright = [
+#   "2002-2024 Developer Name",
+#   "1998 Company Name",
+# ]
+
+# # Optional: this is being shown in the UI under the add-on details.
+# # For now we only show the first 300 characters.
+# description = "Submits your working stats to the Wakatime time tracking service for time tracking in Blender projects."
+
+# # Optional: build settings.
+# [build]
+# paths_exclude_pattern = [
+#   "__pycache__/",
+#   "/.git/",
+#   "/.github/",
+#   "/docs/",
+#   "/scripts/",
+# ]
+
+# # Optional: advanced build settings
+# [permissions]
+# # Optional: network access that the extension requires.
+# network = "Downloads the wakatime-cli binary and sends heartbeats to wakatime.com"
+# # Optional: file system access.
+# files = "Stores wakatime-cli binary and configuration in ~/.wakatime"
+# # Optional: clipboard access.
+# clipboard = "Copy API key"
